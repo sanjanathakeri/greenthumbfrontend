@@ -15,9 +15,12 @@ const Signup = () => {
   const navigate = useNavigate();
   
   const [formData, setFormData] = useState({
+    full_name: '', // ADDED - Backend requires this
     email: '',
     password: '',
     confirmPassword: '',
+    phone: '', // ADDED - Optional field
+    location: '', // ADDED - Optional field
     role: 'farmer' as 'farmer' | 'lab_expert' | 'admin',
   });
   
@@ -29,8 +32,8 @@ const Signup = () => {
     setError(null);
 
     // Validation
-    if (!formData.email || !formData.password) {
-      setError('Please fill in all fields');
+    if (!formData.email || !formData.password || !formData.full_name) {
+      setError('Please fill in all required fields');
       return;
     }
 
@@ -47,17 +50,21 @@ const Signup = () => {
     setLoading(true);
 
     try {
+      // Send data to backend - matches your backend structure
       const result = await signup({
         email: formData.email,
         password: formData.password,
+        full_name: formData.full_name,
         role: formData.role,
+        phone: formData.phone || undefined,
+        location: formData.location || undefined,
       });
 
-      console.log('Signup successful:', result.user);
+      console.log('✅ Signup successful:', result.user);
       navigate('/dashboard');
       
     } catch (err) {
-      console.error('Signup error:', err);
+      console.error('❌ Signup error:', err);
       setError(err instanceof Error ? err.message : 'Signup failed. Please try again.');
     } finally {
       setLoading(false);
@@ -88,8 +95,23 @@ const Signup = () => {
           </CardHeader>
           <CardContent className="pt-6">
             <form onSubmit={handleSubmit} className="space-y-4">
+              {/* ADDED - Full Name field */}
               <div className="space-y-2">
-                <Label htmlFor="email">{t('auth.email')}</Label>
+                <Label htmlFor="full_name">Full Name *</Label>
+                <Input
+                  id="full_name"
+                  type="text"
+                  placeholder="John Doe"
+                  value={formData.full_name}
+                  onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
+                  required
+                  disabled={loading}
+                  className="h-11"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="email">{t('auth.email')} *</Label>
                 <Input
                   id="email"
                   type="email"
@@ -103,7 +125,7 @@ const Signup = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">{t('auth.password')}</Label>
+                <Label htmlFor="password">{t('auth.password')} *</Label>
                 <Input
                   id="password"
                   type="password"
@@ -119,7 +141,7 @@ const Signup = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword">{t('auth.confirmPassword')}</Label>
+                <Label htmlFor="confirmPassword">{t('auth.confirmPassword')} *</Label>
                 <Input
                   id="confirmPassword"
                   type="password"
@@ -133,8 +155,35 @@ const Signup = () => {
                 />
               </div>
 
+              {/* ADDED - Optional fields */}
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone Number (Optional)</Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  placeholder="+91 1234567890"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  disabled={loading}
+                  className="h-11"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="location">Location (Optional)</Label>
+                <Input
+                  id="location"
+                  type="text"
+                  placeholder="City, State"
+                  value={formData.location}
+                  onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                  disabled={loading}
+                  className="h-11"
+                />
+              </div>
+
               <div className="space-y-3">
-                <Label>{t('auth.selectRole')}</Label>
+                <Label>{t('auth.selectRole')} *</Label>
                 <div className="grid grid-cols-1 gap-2">
                   <label
                     className={`flex items-center p-3 border-2 rounded-lg cursor-pointer transition-all ${

@@ -1,99 +1,206 @@
-// import { Toaster } from "@/components/ui/toaster";
-// import { Toaster as Sonner } from "@/components/ui/sonner";
-// import { TooltipProvider } from "@/components/ui/tooltip";
-// import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-// import { BrowserRouter, Routes, Route } from "react-router-dom";
-// import Index from "./pages/Index";
-// import NotFound from "./pages/NotFound";
-// import Auth from "./pages/Auth";
-// import DashboardLayout from "./pages/DashboardLayout";
-// import Dashboard from "./pages/Dashboard";
-// import SoilAnalysis from "./pages/SoilAnalysis";
-// import PlantHealth from "./pages/PlantHealth";
-// import CropRecommendations from "./pages/CropRecommendations";
-// import Calendar from "./pages/Calendar";
-// import Sustainability from "./pages/Sustainability";
-// import "./i18n/config";
+// import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+// import Dashboard from './pages/Dashboard';
+// import SoilAnalysis from './pages/SoilAnalysis';
+// import PlantHealth from './pages/PlantHealth';
+// import CropRecommendations from './pages/CropRecommendations';
+// import Calendar from './pages/Calendar';
+// import Sustainability from './pages/Sustainability';
+// import Login from './pages/Login';
+// import Signup from './pages/Signup';
+// import Sidebar from './components/Sidebar';
+// import { isAuthenticated } from './services/authApi'; // USES authApi
 
-// const queryClient = new QueryClient();
+// // Protected Route - Uses MongoDB authentication
+// function ProtectedRoute({ children }: { children: React.ReactNode }) {
+//   return isAuthenticated() ? <>{children}</> : <Navigate to="/login" replace />;
+// }
 
-// const App = () => (
-//   <QueryClientProvider client={queryClient}>
-//     <TooltipProvider>
-//       <Toaster />
-//       <Sonner />
-//       <BrowserRouter>
-//         <Routes>
-//           <Route path="/" element={<Index />} />
-//           <Route path="/auth" element={<Auth />} />
-//           <Route path="/" element={<DashboardLayout />}>
-//             <Route path="dashboard" element={<Dashboard />} />
-//             <Route path="soil-analysis" element={<SoilAnalysis />} />
-//             <Route path="plant-health" element={<PlantHealth />} />
-//             <Route path="crop-recommendations" element={<CropRecommendations />} />
-//             <Route path="calendar" element={<Calendar />} />
-//             <Route path="sustainability" element={<Sustainability />} />
-        
-//           </Route>
-//           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-//           <Route path="*" element={<NotFound />} />
-//         </Routes>
-//       </BrowserRouter>
-  
-//     </TooltipProvider>
+// // Main layout for protected pages
+// function AppLayout({ children }: { children: React.ReactNode }) {
+//   return (
+//     <div className="flex min-h-screen bg-background">
+//       <Sidebar />
+//       <div className="flex-1 flex flex-col">
+//         <main className="flex-1 overflow-auto p-6">
+//           {children}
+//         </main>
+//       </div>
+//     </div>
+//   );
+// }
 
-//   </QueryClientProvider>
-// );
+// function App() {
+//   return (
+//     <Router>
+//       <Routes>
+//         {/* Public Routes */}
+//         <Route path="/" element={<Navigate to="/login" replace />} />
+//         <Route path="/login" element={<Login />} />
+//         <Route path="/signup" element={<Signup />} />
+
+//         {/* Protected Routes - All use MongoDB backend */}
+//         <Route
+//           path="/dashboard"
+//           element={
+//             <ProtectedRoute>
+//               <AppLayout><Dashboard /></AppLayout>
+//             </ProtectedRoute>
+//           }
+//         />
+//         <Route
+//           path="/soil-analysis"
+//           element={
+//             <ProtectedRoute>
+//               <AppLayout><SoilAnalysis /></AppLayout>
+//             </ProtectedRoute>
+//           }
+//         />
+//         <Route
+//           path="/plant-health"
+//           element={
+//             <ProtectedRoute>
+//               <AppLayout><PlantHealth /></AppLayout>
+//             </ProtectedRoute>
+//           }
+//         />
+//         <Route
+//           path="/crop-recommendations"
+//           element={
+//             <ProtectedRoute>
+//               <AppLayout><CropRecommendations /></AppLayout>
+//             </ProtectedRoute>
+//           }
+//         />
+//         <Route
+//           path="/calendar"
+//           element={
+//             <ProtectedRoute>
+//               <AppLayout><Calendar /></AppLayout>
+//             </ProtectedRoute>
+//           }
+//         />
+//         <Route
+//           path="/sustainability"
+//           element={
+//             <ProtectedRoute>
+//               <AppLayout><Sustainability /></AppLayout>
+//             </ProtectedRoute>
+//           }
+//         />
+
+//         {/* Redirect unknown routes */}
+//         <Route path="*" element={<Navigate to="/login" replace />} />
+//       </Routes>
+//     </Router>
+//   );
+// }
 
 // export default App;
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-// import Auth from "./pages/Auth";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
-import DashboardLayout from "./pages/DashboardLayout";
-import Dashboard from "./pages/Dashboard";
-import SoilAnalysis from "./pages/SoilAnalysis";
-import PlantHealth from "./pages/PlantHealth";
-import CropRecommendations from "./pages/CropRecommendations";
-import Calendar from "./pages/Calendar";
-import Sustainability from "./pages/Sustainability";
-import "./i18n/config";
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Dashboard from './pages/Dashboard';
+import SoilAnalysis from './pages/SoilAnalysis';
+import PlantHealth from './pages/PlantHealth';
+import CropRecommendations from './pages/CropRecommendations';
+import Calendar from './pages/Calendar';
+import SmartCalendar from './pages/SmartCalendar'; // NEW IMPORT
+import Sustainability from './pages/Sustainability';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
+import Sidebar from './components/Sidebar';
+import { isAuthenticated } from './services/authApi';
 
-const queryClient = new QueryClient();
+// Protected Route - Uses MongoDB authentication
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  return isAuthenticated() ? <>{children}</> : <Navigate to="/login" replace />;
+}
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* <Route path="/auth" element={<Auth />} /> */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          
-          <Route path="/" element={<DashboardLayout />}>
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route path="soil-analysis" element={<SoilAnalysis />} />
-            <Route path="plant-health" element={<PlantHealth />} />
-            <Route path="crop-recommendations" element={<CropRecommendations />} />
-            <Route path="calendar" element={<Calendar />} />
-            <Route path="sustainability" element={<Sustainability />} />
-          </Route>
-          
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+// Main layout for protected pages
+function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen bg-background">
+      <Sidebar />
+      <div className="flex-1 flex flex-col">
+        <main className="flex-1 overflow-auto p-6">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+
+        {/* Protected Routes - All use MongoDB backend */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <AppLayout><Dashboard /></AppLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/soil-analysis"
+          element={
+            <ProtectedRoute>
+              <AppLayout><SoilAnalysis /></AppLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/plant-health"
+          element={
+            <ProtectedRoute>
+              <AppLayout><PlantHealth /></AppLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/crop-recommendations"
+          element={
+            <ProtectedRoute>
+              <AppLayout><CropRecommendations /></AppLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/calendar"
+          element={
+            <ProtectedRoute>
+              <AppLayout><Calendar /></AppLayout>
+            </ProtectedRoute>
+          }
+        />
+        {/* NEW ROUTE - Smart Calendar */}
+        <Route
+          path="/smart-calendar"
+          element={
+            <ProtectedRoute>
+              <AppLayout><SmartCalendar /></AppLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/sustainability"
+          element={
+            <ProtectedRoute>
+              <AppLayout><Sustainability /></AppLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Redirect unknown routes */}
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </Router>
+  );
+}
 
 export default App;
